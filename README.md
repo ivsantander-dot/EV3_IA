@@ -29,3 +29,43 @@ EV3_IA/
     ├── agente_ep2.py               # Definición del agente LangGraph, RAG FAISS y herramientas
     ├── observabilidad.py           # Wrapper de métricas (latencia, memoria, precisión, privacidad)
     └── ejecutar_pruebas.py         # Suite de escenarios con variabilidad de datos
+
+## Instrucciones para Ejecutar el Código
+
+Asegúrate de estar ubicado en la carpeta raíz del proyecto (`EV3_IA`) y tener tu entorno virtual (`.venv`) activado en la terminal de Visual Studio Code.
+
+## Guía Paso a Paso: Desde Cero hasta el Dashboard
+
+Sigue estos pasos en orden desde una terminal abierta en la carpeta raíz `EV3_IA`:
+
+### Paso 1: Crear y activar el entorno virtual
+* **Windows (PowerShell):**
+  ```powershell
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+
+### Paso 2: Instalar las librerías necesarias
+Con el entorno virtual (`.venv`) activado en la carpeta raíz `EV3_IA`, instala las dependencias del proyecto:
+```bash
+pip install langchain langchain-groq langchain-community faiss-cpu python-dotenv langgraph streamlit pandas
+
+
+### Paso 3: Configurar la API Key de Groq
+Crea un archivo llamado .env en la raíz EV3_IA (al mismo nivel que este README.md) con tu clave de Groq, sin espacios alrededor del =
+```bash
+
+### Paso 4: Probar el agente base 
+Ejecuta el script del agente de Aseguradora del Pacífico para verificar que el modelo, la base RAG con FAISS, la memoria y las herramientas respondan correctamente
+```bash
+python src/agente_ep2.py
+
+### Paso 5: Ejecutar las pruebas de observabilidad y generar los logs
+Corre la batería de escenarios con variabilidad de datos para medir precisión, consistencia, frecuencia de errores, latencia, memoria pico y tokens
+```bash
+python src/ejecutar_pruebas.py
+
+### Paso 6: Iniciar el dashboard de monitoreo en Streamlit
+Levanta el dashboard visual para revisar los KPIs, gráficos y registros de trazas en el navegador:
+```bash
+streamlit run dashboard/app_dashboard.py
+
