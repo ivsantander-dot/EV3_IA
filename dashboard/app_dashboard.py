@@ -45,15 +45,15 @@ seleccion = st.selectbox("Filtrar por tipo de escenario:", tipos)
 if seleccion != "Todos":
     df = df[df["tipo_escenario"] == seleccion]
 
-# Fila 1: Indicadores de Calidad (IE1)
-st.subheader("Indicadores de Calidad y Confiabilidad (IE1)")
+# Fila 1: Indicadores de Calidad 
+st.subheader("Indicadores de Calidad y Confiabilidad ")
 c1, c2, c3 = st.columns(3)
 c1.metric("Precisión promedio", f"{df['precision'].mean() * 100:.1f}%")
 c2.metric("Consistencia (repetidas)", f"{consistencia_pct:.1f}%")
 c3.metric("Frecuencia de errores", f"{(df['estado'] == 'error').mean() * 100:.1f}%")
 
-# Fila 2: Indicadores de Desempeño y Recursos (IE2)
-st.subheader("Indicadores de Desempeño y Recursos (IE2)")
+# Fila 2: Indicadores de Desempeño y Recursos 
+st.subheader("Indicadores de Desempeño y Recursos ")
 r1, r2, r3 = st.columns(3)
 r1.metric("Latencia promedio", f"{df['latencia_ms'].mean():.1f} ms")
 r2.metric("Memoria pico promedio", f"{df['memoria_kb'].mean():.1f} KB")
