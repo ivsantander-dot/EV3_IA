@@ -29,6 +29,8 @@ EV3_IA/
     ├── agente_ep2.py               # Definición del agente LangGraph, RAG FAISS y herramientas
     ├── observabilidad.py           # Wrapper de métricas (latencia, memoria, precisión, privacidad)
     └── ejecutar_pruebas.py         # Suite de escenarios con variabilidad de datos
+```
+--- 
 
 ## Instrucciones para Ejecutar el Código
 
